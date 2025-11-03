@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="no">
+    <head>
+        <meta charset="utf-8" />
+        <title>Calculator</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="style/style.css" />
+        <link rel="stylesheet" href="style/theme-toggle.css" />
+    </head>
+    <body>
+        <header class="theme-toggle">
+            <input type="checkbox" id="themeSwitch" aria-label="Toggle theme" />
+            <label for="themeSwitch" class="switch">
+            <span class="thumb">
+              <img src="./icons/sun.svg" alt="Sun" class="icon-sun" />
+              <img src="./icons/moon.svg" alt="Moon" class="icon-moon" />
+            </span>
+            </label>
+        </header>
+        <main class="container">
+            <section class="calculator">
+                <input id="display" class="calculator__display" readonly value="0" aria-label="Calculator display"/>
+
+                <section id="keypad" class="calculator__keypad">
+                    <button class="calculator__key calculator__key--action">AC</button>
+                    <button class="calculator__key calculator__key--action">⌫</button>
+                    <button class="calculator__key calculator__key--action">%</button>
+                    <button class="calculator__key calculator__key--operator">÷</button>
+
+                    <button class="calculator__key">7</button>
+                    <button class="calculator__key">8</button>
+                    <button class="calculator__key">9</button>
+                    <button class="calculator__key calculator__key--operator">×</button>
+
+                    <button class="calculator__key">4</button>
+                    <button class="calculator__key">5</button>
+                    <button class="calculator__key">6</button>
+                    <button class="calculator__key calculator__key--operator">−</button>
+
+                    <button class="calculator__key">1</button>
+                    <button class="calculator__key">2</button>
+                    <button class="calculator__key">3</button>
+                    <button class="calculator__key calculator__key--operator">+</button>
+
+                    <button class="calculator__key">+/−</button>
+                    <button class="calculator__key">0</button>
+                    <button class="calculator__key">.</button>
+                    <button class="calculator__key calculator__key--operator">=</button>
+                </section>
+            </section>
+            <aside class="history">
+                <h2 class="history__title">History</h2>
+                <ol id="historyList" class="history__list">
+                    <li class="history__item">
+                        <span class="history__expr">12 + 7</span>
+                        <span class="history__result">= 19</span>
+                    </li>
+                </ol>
+            </aside>
+        </main>
+        <script src="script.js"></script>
+    </body>
+</html>
