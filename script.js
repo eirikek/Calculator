@@ -159,8 +159,8 @@ function clearAll() {
 function equals() {
     if (parts.length < 3) return;
 
+    // Konverter til verdier og operatorer
     const expression = [];
-
     for (const item of parts) {
         if (isOperator(item)) {
             expression.push(item);
@@ -169,31 +169,47 @@ function equals() {
         }
     }
 
+    // Valider uttrykket vekselvis tall og operatorer
     for (let i = 0; i < expression.length; i++) {
-        if (i % 2 === 0 && typeof expression[i] !== "number") return;
-        if (i % 2 === 1 && !isOperator(expression[i])) return;
+        const even = i % 2 === 0;
+        if (even) {
+            if (typeof expression[i] !== "number" || Number.isNaN(expression[i])) return;
+        } else {
+            if (!isOperator(expression[i])) return;
+        }
     }
 
-    let result = expression[0];
-    for (let i = 1; i < expression.length; i += 2) {
-        const operator = expression[i];
-        const nextValue = expression[i + 1];
+    // Håndter multiplikasjon og divisjon først
+    const afterMulDiv = [];
+    for (let i = 0; i < expression.length; i++) {
+        const token = expression[i];
 
-        if (operator === "+") {
-            result += nextValue;
-        } else if (operator === "−") {
-            result -= nextValue;
-        }
-        else if (operator === "×") {
-            result *= nextValue;
-        }
-        else if (operator === "÷") {
-            if (nextValue === 0) {
-                result = "Error";
-                break;
+        if (token === "×" || token === "÷") {
+            const left = afterMulDiv.pop();
+            const right = expression[i + 1];
+
+            if (token === "÷" && right === 0) {
+                addHistory(parts.join(" "), "Error");
+                parts = ["Error"];
+                renderDisplay();
+                return;
             }
-            result /= nextValue;
+
+            const value = token === "×" ? left * right : left / right;
+            afterMulDiv.push(value);
+            i++; // hopper over høyre operand
+        } else {
+            afterMulDiv.push(token);
         }
+    }
+
+    // Håndter addisjon og subtraksjon til slutt
+    let result = afterMulDiv[0];
+    for (let i = 1; i < afterMulDiv.length; i += 2) {
+        const operator = afterMulDiv[i];
+        const nextValue = afterMulDiv[i + 1];
+        if (operator === "+") result += nextValue;
+        else if (operator === "−") result -= nextValue;
     }
 
     addHistory(parts.join(" "), result);
