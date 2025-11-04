@@ -43,7 +43,7 @@ body {
 }
 
 
-{ /* CALCULATOR */ }
+{ /* KALKULATOR */ }
 .calculator {
     background: var(--frame);
     border-radius: 24px;
@@ -98,7 +98,7 @@ body {
 }
 
 
-{ /* HISTORY */ }
+{ /* HISTORIKK */ }
 .history {
     background: var(--frame);
     border-radius: 16px;
@@ -133,8 +133,8 @@ body {
     font-size: 1.2rem;
 }
 
-.history__item:hover {
-    filter: brightness(0.9);
+.history__item:hover, .calculator__key:hover {
+    filter: brightness(0.8);
 }
 
 .history__result  {
