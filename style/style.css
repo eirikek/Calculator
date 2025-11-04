@@ -1,4 +1,4 @@
-:root { /* Light */
+:root {
     --background: #F7F6FF;
     --frame: #FFFFFF;
     --text: #0F1014;
@@ -8,7 +8,7 @@
     --shadow: 0 12px 28px rgba(0,0,0,.10);
 }
 
-body[data-theme="dark"] { /* Dark */
+body[data-theme="dark"] {
     --text: #FFFFFF;
     --background: #1A191C;
     --primary: #C7BAF8;
@@ -62,7 +62,7 @@ body {
     text-align: right;
     padding: 16px;
     border-radius: 12px;
-    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.2);
+    box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.1);
 }
 
 .calculator__keypad {
@@ -79,7 +79,6 @@ body {
     font-size: 1.5rem;
     padding: 18px 0;
     cursor: pointer;
-    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.25);
     transition: background 0.15s ease, transform 0.1s ease;
 }
 
@@ -136,10 +135,6 @@ body {
 
 .history__item:hover {
     filter: brightness(0.9);
-}
-
-.history__expr {
-    opacity: 0.85;
 }
 
 .history__result  {
